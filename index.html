@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GWCF AI Toolkit | OptimaNova AI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0C1117;
+  --bg-secondary: #141B24;
+  --bg-card: #1A2332;
+  --bg-card-hover: #1F2B3D;
+  --accent-gold: #D4A853;
+  --accent-gold-dim: rgba(212, 168, 83, 0.15);
+  --accent-blue: #4A9EDE;
+  --accent-blue-dim: rgba(74, 158, 222, 0.12);
+  --accent-green: #5BC4A0;
+  --accent-green-dim: rgba(91, 196, 160, 0.12);
+  --accent-purple: #9B7BD4;
+  --accent-purple-dim: rgba(155, 123, 212, 0.12);
+  --accent-coral: #E07A5F;
+  --accent-coral-dim: rgba(224, 122, 95, 0.12);
+  --text-primary: #E8ECF1;
+  --text-secondary: #8B98A9;
+  --text-muted: #5A6778;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtle background texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(212,168,83,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(74,158,222,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12,17,23,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent-gold), #B8892E);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--bg-primary);
+  font-weight: 700;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-text .org {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.logo-text .sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--accent-gold-dim);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.header-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== NAVIGATION ===== */
+.nav-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 99;
+  background: rgba(20,27,36,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  overflow-x: auto;
+}
+
+.nav-bar::-webkit-scrollbar { display: none; }
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.nav-btn {
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
+.nav-btn.active { background: var(--accent-gold-dim); color: var(--accent-gold); }
+
+/* ===== MAIN LAYOUT ===== */
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1rem 3rem;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.hero h1 .gold { color: var(--accent-gold); }
+
+.hero p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat .num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent-gold);
+}
+
+.stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* ===== CARDS ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: all 0.25s;
+  cursor: default;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 1rem;
+}
+
+.card-icon.gold { background: var(--accent-gold-dim); }
+.card-icon.blue { background: var(--accent-blue-dim); }
+.card-icon.green { background: var(--accent-green-dim); }
+.card-icon.purple { background: var(--accent-purple-dim); }
+.card-icon.coral { background: var(--accent-coral-dim); }
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ===== PROMPT CARDS ===== */
+.prompt-category {
+  margin-bottom: 2.5rem;
+}
+
+.prompt-category h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prompt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.prompt-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+
+.prompt-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-label .tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tag.claude { background: var(--accent-blue-dim); color: var(--accent-blue); }
+.tag.copilot { background: var(--accent-purple-dim); color: var(--accent-purple); }
+.tag.both { background: var(--accent-green-dim); color: var(--accent-green); }
+
+.prompt-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-top: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(212,168,83,0.3); }
+.copy-btn.copied { background: var(--accent-green-dim); color: var(--accent-green); border-color: rgba(91,196,160,0.3); }
+
+/* ===== COMPARISON TABLE ===== */
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.compare-table th, .compare-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.compare-table th {
+  background: rgba(0,0,0,0.2);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.compare-table td { color: var(--text-secondary); }
+.compare-table td:first-child { font-weight: 600; color: var(--text-primary); }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.check { color: var(--accent-green); }
+.x-mark { color: var(--text-muted); opacity: 0.4; }
+
+/* ===== TIPS GRID ===== */
+.tip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  border-left: 3px solid var(--accent-gold);
+}
+
+.tip-card .tip-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent-gold);
+  opacity: 0.4;
+  margin-bottom: 0.5rem;
+}
+
+.tip-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tip-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ===== GUARDRAILS ===== */
+.guardrail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.guardrail {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.guardrail.do { border-top: 3px solid var(--accent-green); }
+.guardrail.dont { border-top: 3px solid var(--accent-coral); }
+
+.guardrail h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guardrail.do h4 { color: var(--accent-green); }
+.guardrail.dont h4 { color: var(--accent-coral); }
+
+.guardrail ul {
+  list-style: none;
+  padding: 0;
+}
+
+.guardrail li {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  padding: 0.4rem 0;
+  padding-left: 1.25rem;
+  position: relative;
+  line-height: 1.55;
+}
+
+.guardrail.do li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+.guardrail.dont li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  color: var(--accent-coral);
+  font-weight: 700;
+}
+
+/* ===== WORKFLOW ===== */
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.workflow-step {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  background: var(--accent-gold-dim);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--accent-gold);
+}
+
+.step-content h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.step-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== RESOURCES ===== */
+.resource-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.resource-link:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateX(4px);
+}
+
+.resource-link .r-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.resource-link .r-text h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.resource-link .r-text p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.resource-link .arrow {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--accent-gold);
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .guardrail-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .main { padding: 1.25rem; }
+  .header-badge { display: none; }
+  .compare-table { font-size: 13px; }
+  .compare-table th, .compare-table td { padding: 0.75rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-mark">ON</div>
+      <div class="logo-text">
+        <span class="org">GWCF AI Toolkit</span>
+        <span class="sub">Powered by OptimaNova AI</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <span class="dot"></span>
+      Updated Feb 2025
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-section="overview">Overview</button>
+    <button class="nav-btn" data-section="decision">Claude vs. Copilot</button>
+    <button class="nav-btn" data-section="prompts">Prompt Library</button>
+    <button class="nav-btn" data-section="tips">Tips &amp; Tricks</button>
+    <button class="nav-btn" data-section="guardrails">Guardrails &amp; PII</button>
+    <button class="nav-btn" data-section="connectors">Connectors &amp; Setup</button>
+    <button class="nav-btn" data-section="workflow">Workflow Playbook</button>
+    <button class="nav-btn" data-section="resources">Resources</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Your AI Companion <span class="gold">Starts Here</span></h1>
+    <p>Everything from your training with OptimaNova AI, organized and ready to use. Prompts you can copy, workflows you can follow, and guardrails to keep you safe.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">30+</div><div class="label">Ready-Made Prompts</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">AI Platforms Covered</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Department Use Cases</div></div>
+    </div>
+  </div>
+
+  <!-- ===== OVERVIEW ===== -->
+  <div class="section active" id="overview">
+    <div class="section-header">
+      <h2>Getting Started</h2>
+      <p>The building blocks of your AI-powered workflow at GWCF.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon gold">🎯</div>
+        <h3>Think "Composer, Not Passenger"</h3>
+        <p>AI is your instrument, not your autopilot. You direct the output. You set the tone, specify the audience, and refine the result. The best outputs come from the clearest instructions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">🔍</div>
+        <h3>Start with AI, Finish with You</h3>
+        <p>Use AI to generate first drafts, synthesize large documents, or brainstorm approaches. Then apply your expertise, judgment, and institutional knowledge to shape the final product.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🔗</div>
+        <h3>Connect Your Tools</h3>
+        <p>Claude connects to Google Drive, Gmail, and Calendar. Copilot integrates with SharePoint, Teams, and Office. These connections transform AI from a chatbot into a workflow partner.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🛡️</div>
+        <h3>Protect What Matters</h3>
+        <p>Never share personally identifiable information (PII) with AI tools. Review SharePoint and Teams permissions before using Copilot. When in doubt, leave it out.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon coral">⚡</div>
+        <h3>Be Specific, Be Direct</h3>
+        <p>Skip the pleasantries. Give AI a role ("Act as a grant writer"), specify your format ("bullet points, 200 words max"), and define the audience ("for our board of directors"). Precision drives quality.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon gold">🧠</div>
+        <h3>Build Your AI Muscle</h3>
+        <p>Start with one task you do weekly. Automate or accelerate it with AI. Once you've nailed it, add another. The goal is steady, compounding productivity gains, not overnight transformation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CLAUDE vs COPILOT ===== -->
+  <div class="section" id="decision">
+    <div class="section-header">
+      <h2>Claude vs. Copilot: When to Use Which</h2>
+      <p>Both tools are powerful. The key is knowing which one excels at what.</p>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:30%">Capability</th>
+          <th style="width:35%">Claude</th>
+          <th style="width:35%">Microsoft Copilot</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Strategic Thinking &amp; Reasoning</td>
+          <td><span class="check">★★★★★</span> Best in class</td>
+          <td><span class="check">★★★</span> Good</td>
+        </tr>
+        <tr>
+          <td>Long-Form Writing</td>
+          <td><span class="check">★★★★★</span> Nuanced, human-sounding</td>
+          <td><span class="check">★★★</span> Structured, formulaic</td>
+        </tr>
+        <tr>
+          <td>Data Analysis (Excel/Sheets)</td>
+          <td><span class="check">★★★★</span> Upload &amp; analyze</td>
+          <td><span class="check">★★★★★</span> Native Excel integration</td>
+        </tr>
+        <tr>
+          <td>SharePoint/Teams Search</td>
+          <td><span class="x-mark">—</span> Not connected</td>
+          <td><span class="check">★★★★★</span> Native access</td>
+        </tr>
+        <tr>
+          <td>Google Drive Integration</td>
+          <td><span class="check">★★★★★</span> Full connector</td>
+          <td><span class="x-mark">—</span> Not connected</td>
+        </tr>
+        <tr>
+          <td>Email Drafting</td>
+          <td><span class="check">★★★★</span> Via Gmail connector</td>
+          <td><span class="check">★★★★★</span> In-Outlook drafting</td>
+        </tr>
+        <tr>
+          <td>Presentations</td>
+          <td><span class="check">★★★</span> Can create content</td>
+          <td><span class="check">★★★★★</span> Native PowerPoint</td>
+        </tr>
+        <tr>
+          <td>Grant Proposal Writing</td>
+          <td><span class="check">★★★★★</span> Deep, strategic drafts</td>
+          <td><span class="check">★★★</span> Template-style</td>
+        </tr>
+        <tr>
+          <td>Meeting Summaries</td>
+          <td><span class="check">★★★★</span> From transcripts</td>
+          <td><span class="check">★★★★★</span> Auto-generates in Teams</td>
+        </tr>
+        <tr>
+          <td>Calendar Analysis</td>
+          <td><span class="check">★★★★</span> View &amp; analyze</td>
+          <td><span class="check">★★★★</span> View &amp; schedule</td>
+        </tr>
+        <tr>
+          <td>Nonprofit Pricing</td>
+          <td><span class="check">75% discount</span> available</td>
+          <td>Included in M365 license</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 2rem;">
+      <div class="card-grid">
+        <div class="card" style="border-left: 3px solid var(--accent-blue);">
+          <h3 style="color: var(--accent-blue);">Use Claude When You Need To...</h3>
+          <p>Write grant proposals, donor communications, or board memos. Analyze uploaded documents or datasets. Think through strategy, talking points, or messaging. Brainstorm program ideas. Draft complex, nuanced content where tone matters.</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--accent-purple);">
+          <h3 style="color: var(--accent-purple);">Use Copilot When You Need To...</h3>
+          <p>Summarize Teams meetings automatically. Search internal SharePoint documents. Build or analyze Excel spreadsheets in real time. Draft emails directly in Outlook. Create PowerPoint decks from existing content.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROMPT LIBRARY ===== -->
+  <div class="section" id="prompts">
+    <div class="section-header">
+      <h2>Prompt Library</h2>
+      <p>Copy-and-paste prompts organized by function. Replace bracketed text with your specifics.</p>
+    </div>
+
+    <!-- GRANTS -->
+    <div class="prompt-category">
+      <h3>📝 Grants &amp; Proposals</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Draft a Grant Proposal Section <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Act as an experienced grant writer for a community foundation. Draft the [needs statement / project narrative / evaluation plan] section for a grant proposal to [funder name]. The program focuses on [brief description]. Our target population is [audience]. Budget is approximately [amount]. Use a compelling, evidence-based tone. Keep it under [word count] words.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Grant Proposal Review &amp; Critique <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">You are a panel reviewer evaluating grant proposals for [foundation/funder type]. Review the attached proposal and provide: (1) A score from 1-10 on clarity, impact, and feasibility. (2) Three specific strengths. (3) Three areas for improvement with suggested revisions. (4) One critical question a reviewer would likely ask. Be constructive but direct.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">LOI (Letter of Intent) Builder <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Draft a Letter of Intent to [funder name] for [grant program name]. Our organization is [GWCF description]. The proposed project addresses [issue] by [approach]. Requested amount: [amount]. Timeline: [duration]. Keep the tone professional but passionate. One page maximum.</div>
+      </div>
+    </div>
+
+    <!-- DONOR COMMS -->
+    <div class="prompt-category">
+      <h3>💬 Donor Communications</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Donor Thank-You Letter <span class="tag both">Both</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Write a personalized thank-you letter to [donor name] who donated [amount] to [fund/program]. Reference their giving history if applicable: [details]. Mention one specific impact their donation enabled. Tone: warm, genuine, and specific (not generic). Keep it under 300 words. Include a brief forward-looking statement about what their continued support will enable.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Donor Impact Report Summary <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Summarize the attached program data into a donor-facing impact report. Focus on: (1) Key outcomes with specific numbers. (2) One compelling beneficiary story or example. (3) How funds were allocated. (4) What's next for the program. Audience: major donors and board members. Tone: confident, transparent, results-oriented. 500 words max.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Year-End Appeal Email <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Draft a year-end fundraising appeal email for GWCF. Theme: [theme]. Highlight [2-3 key accomplishments from this year]. Include a clear call to action with a sense of urgency tied to [deadline/matching gift/tax deduction]. Tone: inspiring, community-focused, not guilt-driven. Subject line options: give me 3 variations.</div>
+      </div>
+    </div>
+
+    <!-- DATA & ANALYSIS -->
+    <div class="prompt-category">
+      <h3>📊 Data &amp; Analysis</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Spreadsheet Analysis <span class="tag copilot">Copilot</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Analyze this spreadsheet and provide: (1) A summary of key trends in [column/metric]. (2) The top 5 [items/organizations/donors] by [metric]. (3) Any outliers or anomalies worth investigating. (4) A recommended visualization type for presenting this to [audience]. Present findings in a clear table format.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Budget Trend Analysis <span class="tag copilot">Copilot</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Compare the budget data across [time period] in this spreadsheet. Identify: (1) Line items with the largest percentage change. (2) Areas of increased vs. decreased investment. (3) Recommendations for reallocation based on trends. Present this as an executive summary suitable for a board finance committee.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Survey Results Synthesis <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Analyze the attached survey results and provide: (1) Top 3 themes from open-ended responses. (2) Key quantitative findings with context. (3) Surprising or counterintuitive findings. (4) Three actionable recommendations based on the data. Format as a brief memo to [audience]. Keep analysis balanced, and flag where sample size limits conclusions.</div>
+      </div>
+    </div>
+
+    <!-- EXEC & BOARD -->
+    <div class="prompt-category">
+      <h3>👔 Executive &amp; Board Support</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Board Meeting Prep Brief <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Prepare a pre-read brief for the upcoming board meeting on [date]. Agenda topics include: [list topics]. For each topic, provide: (1) A 2-3 sentence background summary. (2) The decision or input needed from the board. (3) Any data points or context that should be highlighted. Tone: concise, executive-level. Total length: one page.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Executive Summary Generator <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Read the attached [report/document/presentation] and generate a one-page executive summary. Structure: (1) Purpose and context (2 sentences). (2) Key findings or recommendations (3-5 points). (3) Implications and next steps. Audience: [CEO/board/funders]. Tone: authoritative and clear. Avoid jargon.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Talking Points for [Event/Meeting] <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Create talking points for [person's name/role] for [event/meeting/panel]. Context: [what the event is about]. Key messages to convey: [list 2-3 themes]. Audience: [who will be there]. Include: (1) An opening hook. (2) 4-5 main talking points with supporting data. (3) A strong closing statement. (4) 2 potential tough questions with suggested responses.</div>
+      </div>
+    </div>
+
+    <!-- PROGRAMS -->
+    <div class="prompt-category">
+      <h3>🏗️ Programs &amp; Operations</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Program Logic Model Builder <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Help me build a logic model for [program name]. The program aims to [goal]. Target population: [audience]. Key activities include: [list activities]. Create a table with columns for: Inputs, Activities, Outputs, Short-term Outcomes, Long-term Outcomes. Then suggest 2-3 measurable indicators for each outcome.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Process Improvement Audit <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">I'm going to describe a current workflow at our foundation. After I describe it, analyze it for: (1) Redundant steps that could be eliminated. (2) Steps that could be automated or AI-assisted. (3) Bottlenecks that slow the process down. (4) Recommended improvements with estimated time savings. Here's the workflow: [describe]</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Meeting Agenda Builder <span class="tag copilot">Copilot</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Create a structured meeting agenda for [meeting name] on [date]. Duration: [time]. Attendees: [list]. Goals for this meeting: [list 2-3 objectives]. Include time allocations for each item, identify who leads each section, and add a parking lot section for off-topic items. Format as a clean table.</div>
+      </div>
+    </div>
+
+    <!-- HR & INTERNAL -->
+    <div class="prompt-category">
+      <h3>👥 HR &amp; Internal Communications</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">All-Staff Announcement <span class="tag both">Both</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Draft an all-staff email announcing [news/change/update]. Context: [background]. Key details staff need to know: [list]. Tone: [transparent/celebratory/reassuring]. Include: what's changing, why, what it means for staff, timeline, and who to contact with questions. Keep under 250 words.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">Job Description Writer <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Write a job description for a [title] at a community foundation. The role reports to [manager] and is responsible for [key responsibilities]. Required qualifications: [list]. Preferred: [list]. Salary range: [range]. Tone: professional but welcoming. Emphasize mission-driven culture. Include a brief "About GWCF" section and avoid gendered language.</div>
+      </div>
+    </div>
+
+    <!-- GENERAL POWER PROMPTS -->
+    <div class="prompt-category">
+      <h3>⚡ Power Prompts (Use Anywhere)</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-label">The Challenger Prompt <span class="tag both">Both</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">I'm going to share [a document / an idea / a plan]. I want you to be my toughest critic. Don't be sycophantic. Challenge my assumptions, identify blind spots, and point out what could go wrong. After your critique, suggest 3 specific improvements. Be direct.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">The Expert Panel <span class="tag claude">Claude</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Assemble a virtual panel of 3 experts: (1) A [relevant expert type], (2) A [different perspective], (3) A [third angle]. Have each review [my document/plan/idea] from their unique perspective. Present their feedback as a structured discussion, including where they agree and disagree.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-label">The Simplifier <span class="tag both">Both</span></div>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <div class="prompt-text">Take the following [text/concept/document] and explain it at three levels: (1) For a board member with 2 minutes. (2) For a new staff member learning the topic. (3) For a community member with no background in this area. Keep each version under 100 words.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TIPS & TRICKS ===== -->
+  <div class="section" id="tips">
+    <div class="section-header">
+      <h2>Tips &amp; Tricks</h2>
+      <p>Hacks from your training session to level up your AI game immediately.</p>
+    </div>
+    <div class="card-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h4>Assign a Role First</h4>
+        <p>Always start prompts with "Act as a..." or "You are a..." This frames the AI's perspective and dramatically improves output quality. "Act as a program officer reviewing a grant" yields better feedback than "Review this grant."</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h4>Specify Format and Length</h4>
+        <p>"Bullet points, 200 words max" or "Table with 4 columns" or "One-page memo." AI defaults to verbose. Setting constraints forces sharper, more usable output.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h4>Define Your Audience</h4>
+        <p>The same content should read differently for a board member vs. a community partner vs. a funder. Always tell AI who will read the output. It adjusts vocabulary, tone, and depth accordingly.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h4>Use the "Draft, Don't Final" Mindset</h4>
+        <p>Treat every AI output as a first draft, not a finished product. Your job is editor-in-chief: shape it, refine it, and add the institutional knowledge and personal touch that AI cannot replicate.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h4>Chain Your Prompts</h4>
+        <p>Don't try to get everything in one prompt. Start broad ("Outline the key sections"), then zoom in ("Now write section 2 in detail"). Building in layers produces far better results than a single mega-prompt.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h4>Ask AI to Ask You Questions</h4>
+        <p>When you're not sure how to start, say: "Before you begin, ask me 5 questions that will help you give me the best possible output." This surfaces assumptions and fills information gaps upfront.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">07</div>
+        <h4>Use Projects in Claude</h4>
+        <p>Create a project for recurring work (e.g., "GWCF Board Prep" or "Grant Writing"). Upload relevant docs, set custom instructions, and invite teammates. The AI retains context across conversations within the project.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">08</div>
+        <h4>Train AI to Be Critical, Not Sycophantic</h4>
+        <p>By default, AI wants to please you. Explicitly ask for pushback: "Challenge this assumption" or "What am I missing?" This turns AI from a yes-machine into a genuine thinking partner.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">09</div>
+        <h4>Clean Your Data Before You Upload</h4>
+        <p>AI is only as good as what you feed it. Before uploading spreadsheets or documents, ensure column headers are clear, formatting is consistent, and there's no sensitive PII lurking in the file.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">10</div>
+        <h4>Start with One Task, Then Compound</h4>
+        <p>Pick one thing you do every week. Automate or accelerate it with AI. Master that. Then add another. Compounding small wins beats trying to revolutionize everything at once.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GUARDRAILS ===== -->
+  <div class="section" id="guardrails">
+    <div class="section-header">
+      <h2>Guardrails &amp; Privacy</h2>
+      <p>Smart AI use means knowing where the lines are. These guidelines keep GWCF safe.</p>
+    </div>
+
+    <div class="guardrail-grid">
+      <div class="guardrail do">
+        <h4>✓ Safe to Share with AI</h4>
+        <ul>
+          <li>Publicly available information (website content, published reports)</li>
+          <li>General organizational goals, mission statements, and program descriptions</li>
+          <li>Anonymized or aggregated data (no individual names or identifiers)</li>
+          <li>Draft content for review and editing</li>
+          <li>Industry research, best practices, and benchmarks</li>
+          <li>Meeting agendas and general discussion topics</li>
+          <li>Job descriptions and general HR policy language</li>
+        </ul>
+      </div>
+      <div class="guardrail dont">
+        <h4>✕ Never Share with AI</h4>
+        <ul>
+          <li>Personally Identifiable Information (PII): names + addresses, SSNs, financial details</li>
+          <li>Donor records with identifying information</li>
+          <li>Employee personnel files or performance reviews</li>
+          <li>Confidential board deliberations or legal matters</li>
+          <li>Login credentials, API keys, or passwords</li>
+          <li>Individual grantee financial records</li>
+          <li>Sensitive health or demographic data about beneficiaries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <div class="card-grid">
+        <div class="card" style="border-top: 3px solid var(--accent-blue);">
+          <h3>Copilot Permissions Check</h3>
+          <p>Before using Copilot, review your SharePoint and Teams permissions. Copilot can access anything you can access. If sensitive documents are in a shared folder you can reach, Copilot can surface them. Work with your IT team to audit access levels.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-gold);">
+          <h3>The "Would I Post This?" Test</h3>
+          <p>Before pasting content into any AI tool, ask: "Would I be comfortable if this information appeared publicly?" If the answer is no, redact, anonymize, or use a different approach. This simple gut check prevents most privacy missteps.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-green);">
+          <h3>AI Output Verification</h3>
+          <p>AI can generate plausible-sounding but incorrect information. Always verify statistics, citations, legal references, and financial figures before including them in official documents. AI is a drafting partner, not a fact-checker.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONNECTORS ===== -->
+  <div class="section" id="connectors">
+    <div class="section-header">
+      <h2>Connectors &amp; Setup</h2>
+      <p>How to connect Claude and Copilot to your existing tools for maximum impact.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon blue">📁</div>
+        <h3>Claude + Google Drive</h3>
+        <p>Connect Claude to Google Drive to search, read, and analyze documents directly in conversation. Go to Claude Settings > Connectors > Google Drive. Grant read access. You can now say "Search my Drive for the Q3 report" and Claude will find and analyze it.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">📧</div>
+        <h3>Claude + Gmail</h3>
+        <p>Connect Gmail to let Claude search and read your emails. Use it to summarize email threads, draft responses, or find specific messages. Claude can view but not send emails. You remain in control of what goes out.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">📅</div>
+        <h3>Claude + Google Calendar</h3>
+        <p>Connect Calendar to let Claude view your schedule. Great for preparing for meetings ("What's on my calendar tomorrow? Give me prep notes for each meeting") or analyzing how you spend your time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">📊</div>
+        <h3>Copilot + SharePoint</h3>
+        <p>Copilot natively searches SharePoint. Work with Ashley to ensure core documents are organized on SharePoint for the next fiscal year. The better organized your SharePoint, the smarter Copilot becomes at finding and synthesizing internal knowledge.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">💼</div>
+        <h3>Copilot + Teams &amp; Outlook</h3>
+        <p>Copilot auto-summarizes Teams meetings, drafts emails in Outlook, and can search across your Microsoft 365 environment. It works inside the apps you already use, so there's no new interface to learn.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🎨</div>
+        <h3>Gamma (Presentations)</h3>
+        <p>Gamma.app creates polished presentations from text prompts. Feed it an outline or key points and it generates a formatted deck. Great for first drafts of board presentations, funder updates, or program overviews. Free tier available.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <div class="card" style="border-left: 3px solid var(--accent-gold); max-width: 100%;">
+        <h3>One-Way vs. Two-Way Data Sharing</h3>
+        <p><strong>One-way (recommended):</strong> AI can read and analyze your data, but cannot modify or write back to your systems. This is how Claude's connectors work. You upload or connect, AI reads, you control what happens next.</p>
+        <p style="margin-top: 0.75rem;"><strong>Two-way:</strong> AI can both read and write to your systems. This is more powerful but carries more risk. Copilot can draft directly in Office apps, but you still approve before sending. Always review before any AI-generated content goes live.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WORKFLOW ===== -->
+  <div class="section" id="workflow">
+    <div class="section-header">
+      <h2>The GWCF AI Workflow Playbook</h2>
+      <p>A step-by-step process for integrating AI into your daily work.</p>
+    </div>
+
+    <div class="workflow-steps">
+      <div class="workflow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Identify the Task</h4>
+          <p>Pick a recurring task that eats your time: drafting emails, summarizing reports, prepping for meetings, analyzing data, writing proposals. Start with something you do at least weekly.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Choose Your Tool</h4>
+          <p>Strategic writing, complex analysis, or nuanced drafting? Use Claude. Internal document search, Excel work, or Teams integration? Use Copilot. Presentations? Start with Gamma, refine in PowerPoint.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Craft Your Prompt</h4>
+          <p>Use the prompt library above or build your own. Remember: assign a role, specify format, define audience, set constraints. The more specific you are, the less editing you'll do later.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Review &amp; Refine</h4>
+          <p>Read the output critically. Check facts, adjust tone, add institutional knowledge. Ask follow-up prompts: "Make this more concise" or "Add a stronger opening." Iterate until it's right.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Deliver with Confidence</h4>
+          <p>The final product carries your name, not AI's. You've directed the content, reviewed the quality, and added the expertise. Ship it knowing the AI saved you time, and your judgment made it excellent.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>Save &amp; Share What Works</h4>
+          <p>When you nail a prompt, save it. Share it with your team. Build a shared prompt library on SharePoint or within a Claude Project. Institutional AI knowledge should compound, not stay siloed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESOURCES ===== -->
+  <div class="section" id="resources">
+    <div class="section-header">
+      <h2>Resources &amp; Links</h2>
+      <p>Tools, guides, and next steps to keep your AI journey moving.</p>
+    </div>
+
+    <a href="https://claude.ai" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-blue-dim);">🤖</div>
+      <div class="r-text">
+        <h4>Claude AI</h4>
+        <p>Your AI thinking partner. Sign in and start a conversation.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://claude.ai/settings" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-blue-dim);">⚙️</div>
+      <div class="r-text">
+        <h4>Claude Connectors Setup</h4>
+        <p>Connect Google Drive, Gmail, and Calendar to Claude.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://www.anthropic.com/discounts" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-gold-dim);">💰</div>
+      <div class="r-text">
+        <h4>Claude Nonprofit Discount (75% Off)</h4>
+        <p>Apply for Anthropic's nonprofit pricing for your team.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://copilot.microsoft.com" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-purple-dim);">🟣</div>
+      <div class="r-text">
+        <h4>Microsoft Copilot</h4>
+        <p>AI integrated into your Microsoft 365 environment.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://gamma.app" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-green-dim);">🎨</div>
+      <div class="r-text">
+        <h4>Gamma</h4>
+        <p>AI-powered presentation builder. Great for first draft decks.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://otter.ai" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-coral-dim);">🎙️</div>
+      <div class="r-text">
+        <h4>Otter.ai</h4>
+        <p>AI meeting transcription and notes.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://www.read.ai" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-coral-dim);">📖</div>
+      <div class="r-text">
+        <h4>Read AI</h4>
+        <p>Automated meeting summaries and engagement analytics.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://www.granola.ai" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-coral-dim);">🥣</div>
+      <div class="r-text">
+        <h4>Granola</h4>
+        <p>AI notepad that enhances your meeting notes.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="https://www.optimanova.ai" target="_blank" class="resource-link">
+      <div class="r-icon" style="background: var(--accent-gold-dim);">⭐</div>
+      <div class="r-text">
+        <h4>OptimaNova AI</h4>
+        <p>Your AI consulting partner. Questions? Reach out to Joe and the team.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Built with care by <a href="https://www.optimanova.ai" target="_blank">OptimaNova AI</a> for Greater Washington Community Foundation.</p>
+  <p style="margin-top: 0.5rem;">Questions? Contact your OptimaNova AI team: <a href="mailto:info@optimanova.ai">info@optimanova.ai</a></p>
+</footer>
+
+<script>
+// Navigation
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+  });
+});
+
+// Copy prompts
+function copyPrompt(btn) {
+  const text = btn.parentElement.querySelector('.prompt-text').textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
